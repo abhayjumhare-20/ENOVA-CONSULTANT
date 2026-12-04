@@ -1,0 +1,26 @@
+__pycache__/
+*.py[cod]
+*.sqlite3
+.venv/
+venv/
+.env
+node_modules/
+dist/
+media/
+staticfiles/
+.vscode/
+.idea/
+
+# Environment and secrets
+.env.*
+!.env.example
+*.pem
+*.key
+credentials.json
+token.json
+
+# Logs
+*.log
+
+# Local database
+db.sqlite3

@@ -1,0 +1,179 @@
+
+{% extends "admin/base_site.html" %}
+{% load i18n %}
+
+{% block content %}
+
+<style>
+    .stats-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .stats-card {
+        display: block;
+        padding: 22px;
+        border-radius: 12px;
+        color: white !important;
+        text-decoration: none !important;
+        transition: transform 0.2s ease;
+    }
+
+    .stats-card:hover {
+        transform: translateY(-5px);
+        opacity: 0.9;
+    }
+
+    .stats-card h3,
+    .stats-card h1 {
+        color: white;
+    }
+
+    .stats-card h3 { font-size: 15px; }
+    .stats-card h1 { font-size: 28px; margin-bottom: 0; }
+
+    .total-card { background: #102a43; }
+    .new-card { background: #16a6a1; }
+    .progress-card { background: #f0ad4e; }
+    .completed-card { background: #198754; }
+
+    .recent-section {
+        margin: 30px 0;
+        padding: 20px;
+        background: var(--body-bg);
+        border: 1px solid var(--border-color);
+        border-radius: 12px;
+        overflow-x: auto;
+    }
+
+    .recent-section h2 {
+        margin-top: 0;
+    }
+
+    .recent-table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 650px;
+    }
+
+    .recent-table th,
+    .recent-table td {
+        padding: 12px;
+        text-align: left;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .recent-table th {
+        font-weight: bold;
+    }
+
+    .status-label {
+    display: inline-block;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    }
+
+    .status-new {
+    background: #dbeafe;
+    color: #1d4ed8;
+    }
+
+    .status-progress {
+    background: #ffedd5;
+    color: #c2410c;
+    }
+
+    .status-completed {
+    background: #dcfce7;
+    color: #15803d;
+    }
+
+    .view-link {
+        color: var(--link-fg);
+        font-weight: bold;
+    }
+</style>
+
+<div class="stats-grid">
+
+    <a href="{% url 'admin:contact_contactenquiry_changelist' %}"
+       class="stats-card total-card">
+        <h3>Total Enquiries</h3>
+        <h1>{{ total_enquiries }}</h1>
+    </a>
+
+    <a href="{% url 'admin:contact_contactenquiry_changelist' %}?status__exact=New"
+       class="stats-card new-card">
+        <h3>New Enquiries</h3>
+        <h1>{{ new_enquiries }}</h1>
+    </a>
+
+    <a href="{% url 'admin:contact_contactenquiry_changelist' %}?status__exact=In%20Progress"
+       class="stats-card progress-card">
+        <h3>In Progress</h3>
+        <h1>{{ in_progress_enquiries }}</h1>
+    </a>
+
+    <a href="{% url 'admin:contact_contactenquiry_changelist' %}?status__exact=Completed"
+       class="stats-card completed-card">
+        <h3>Completed</h3>
+        <h1>{{ completed_enquiries }}</h1>
+    </a>
+
+</div>
+
+<div class="recent-section">
+    <h2>Recent Enquiries</h2>
+
+    <table class="recent-table">
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Service</th>
+                <th>Status</th>
+                <th>Date</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for enquiry in recent_enquiries %}
+            <tr>
+                <td>
+    		    {% if enquiry.status == "New" %}
+        		<span class="status-label status-new">New</span>
+
+    		    {% elif enquiry.status == "In Progress" %}
+        	        <span class="status-label status-progress">In Progress</span>
+
+    		    {% elif enquiry.status == "Completed" %}
+                        <span class="status-label status-completed">Completed</span>
+    		    {% endif %}
+		</td>
+                <td>{{ enquiry.created_at|date:"d M Y" }}</td>
+                <td>
+                    <a class="view-link"
+                       href="{% url 'admin:contact_contactenquiry_change' enquiry.pk %}">
+                        View
+                    </a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6">No enquiries received yet.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+
+<div id="content-main">
+    {% include "admin/app_list.html" with app_list=app_list show_changelinks=True %}
+</div>
+
+{% endblock %}
