@@ -9,6 +9,8 @@ import {
   CheckCircle2,
 } from "lucide-react";
 
+const API_URL = import.meta.env.VITE_API_URL || "http://127.0.0.1:8000";
+
 function Contact() {
   const [formData, setFormData] = useState({
     name: "",
@@ -43,7 +45,7 @@ function Contact() {
 
     try {
       const response = await axios.post(
-        "http://127.0.0.1:8000/api/contact/",
+        `${API_URL}/api/contact/`,
         formData
       );
 
