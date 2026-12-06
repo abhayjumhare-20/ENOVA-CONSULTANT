@@ -1,11 +1,17 @@
 
+import json
+import logging
+from urllib.request import Request, urlopen
+from urllib.error import HTTPError, URLError
+
 from rest_framework import generics
 from rest_framework.permissions import AllowAny
-from django.core.mail import send_mail
 from django.conf import settings
 
 from .models import ContactEnquiry
 from .serializers import ContactEnquirySerializer
+
+logger = logging.getLogger(__name__)
 
 
 class ContactEnquiryCreateView(generics.CreateAPIView):
@@ -19,7 +25,7 @@ class ContactEnquiryCreateView(generics.CreateAPIView):
         subject = f"New ENOVA Enquiry - {enquiry.name}"
 
         message = f"""
-You have received a new enquiry from ENOVA Consultant website.
+New enquiry from ENOVA Consultant website.
 
 Customer Details:
 
@@ -34,16 +40,30 @@ Message:
 Received At: {enquiry.created_at}
 """
 
+        payload = {
+            "from": "ENOVA Consultant <notifications@enovaconsultant.com>",
+            "to": [settings.ENQUIRY_NOTIFICATION_EMAIL],
+            "reply_to": enquiry.email,
+            "subject": subject,
+            "text": message,
+        }
+
         try:
-            send_mail(
-                subject,
-                message,
-                settings.DEFAULT_FROM_EMAIL,
-                [settings.ENQUIRY_NOTIFICATION_EMAIL],
-                fail_silently=False,
+            api_request = Request(
+                "https://api.resend.com/emails",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Authorization": f"Bearer {settings.RESEND_API_KEY}",
+                    "Content-Type": "application/json",
+                },
+                method="POST",
             )
-        except Exception:
-            import logging
-            logging.getLogger(__name__).exception(
-                "Failed to send enquiry notification email"
-            )
+
+            with urlopen(api_request, timeout=10) as response:
+                logger.info(
+                    "Resend email sent. Status: %s",
+                    response.status,
+                )
+
+        except (HTTPError, URLError, TimeoutError, Exception):
+            logger.exception("Resend email notification failed")
