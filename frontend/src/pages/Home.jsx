@@ -1,3 +1,4 @@
+
 import {
   ArrowRight,
   ArrowUpRight,
@@ -56,6 +57,18 @@ function Home() {
     <>
       {/* HERO SECTION */}
       <section className="hero">
+        <video
+          className="hero-background-video"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-hidden="true"
+        >
+          <source src="/videos/consultancy.mp4" type="video/mp4" />
+        </video>
+
         <div className="hero-grid-pattern"></div>
 
         <div className="container hero-content">
@@ -87,45 +100,6 @@ function Home() {
               <Link to="/services" className="btn btn-outline">
                 Explore Services <ArrowRight size={18} />
               </Link>
-            </div>
-
-            <div className="hero-note">
-              <span className="note-dot"></span>
-              A partner in progress.
-            </div>
-          </div>
-
-          <div className="hero-visual">
-            <div className="visual-orbit orbit-one"></div>
-            <div className="visual-orbit orbit-two"></div>
-
-            <div className="visual-core">
-              <span className="core-letter">E</span>
-              <span className="core-caption">ENOVA</span>
-            </div>
-
-            <div className="floating-card card-top">
-              <div className="floating-icon">
-                <TrendingUp size={22} />
-              </div>
-              <div>
-                <strong>Business Growth</strong>
-                <small>Moving forward</small>
-              </div>
-            </div>
-
-            <div className="floating-card card-bottom">
-              <div className="floating-icon">
-                <Target size={22} />
-              </div>
-              <div>
-                <strong>Strategic Focus</strong>
-                <small>Clear direction</small>
-              </div>
-            </div>
-
-            <div className="visual-label">
-              THINK · PLAN · GROW
             </div>
           </div>
         </div>

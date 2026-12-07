@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, Menu, X } from "lucide-react";
@@ -19,11 +20,11 @@ function Navbar() {
     <header className="navbar">
       <div className="container nav-container">
         <Link to="/" className="brand" onClick={closeMenu}>
-          <span className="brand-symbol">E</span>
-          <span className="brand-name">
-            ENOVA
-            <span>CONSULTANT</span>
-          </span>
+          <img
+            src="/enova-logo.png"
+            alt="ENOVA Consultant"
+            className="brand-logo"
+          />
         </Link>
 
         <button

@@ -1,3 +1,4 @@
+
 import {
   Target,
   Eye,
@@ -7,64 +8,20 @@ import {
   Users,
   ArrowRight,
   ArrowUpRight,
-  Mail,
 } from "lucide-react";
 
 import { Link } from "react-router-dom";
-
-import director from "../assets/team/director.jpg";
-import sneha from "../assets/team/codirector-sneha.jpg";
-import rohit from "../assets/team/codirector-rohit.jpg";
-import priya from "../assets/team/senior-consultant.jpg";
-import aman from "../assets/team/consultant.jpg";
-import neha from "../assets/team/operations-manager.jpg";
-
-const teamMembers = [
-  {
-    name: "Abhay Jumhare",
-    role: "Director",
-    description:
-      "Visionary leader focused on innovation, business development and long-term growth.",
-    image: director,
-  },
-  {
-    name: "Sneha Sharma",
-    role: "Co-Director",
-    description:
-      "Strategic thinker focused on building sustainable solutions and strong client relationships.",
-    image: sneha,
-  },
-  {
-    name: "Rohit Verma",
-    role: "Co-Director",
-    description:
-      "Bringing expertise in business strategy, planning and operational excellence.",
-    image: rohit,
-  },
-  {
-    name: "Priya Singh",
-    role: "Senior Consultant",
-    description:
-      "Specialized in market research and business consulting with a data-driven approach.",
-    image: priya,
-  },
-  {
-    name: "Aman Gupta",
-    role: "Consultant",
-    description:
-      "Focused on technology solutions, business improvement and digital transformation.",
-    image: aman,
-  },
-  {
-    name: "Neha Patel",
-    role: "Operations Manager",
-    description:
-      "Ensuring smooth operations and delivering a consistent client experience.",
-    image: neha,
-  },
-];
+import teamData from "../data/teamData";
 
 function About() {
+  const leadershipMembers = teamData.filter(
+    (member) => member.category === "leadership"
+  );
+
+  const teamMembers = teamData.filter(
+    (member) => member.category === "team"
+  );
+
   return (
     <>
       <section className="page-hero">
@@ -104,7 +61,10 @@ function About() {
               and practical thinking.
             </p>
 
-            <p className="section-description" style={{ marginTop: 18 }}>
+            <p
+              className="section-description"
+              style={{ marginTop: 18 }}
+            >
               Our approach emphasizes understanding business
               requirements, identifying opportunities and developing
               solutions aligned with business goals.
@@ -191,7 +151,6 @@ function About() {
         </div>
       </section>
 
-
       {/* MEET OUR TEAM */}
       <section className="team-section">
         <div className="container">
@@ -208,55 +167,81 @@ function About() {
             </p>
           </div>
 
-          {/* LEADERSHIP TEAM */}
-          <h3 className="team-subheading">Our Leadership</h3>
+          {/* LEADERSHIP */}
+          {leadershipMembers.length > 0 && (
+            <>
+              <h3 className="team-subheading">Our Leadership</h3>
 
-          <div className="team-leadership">
-            {teamMembers.slice(0, 3).map((member) => (
-              <div className="team-card" key={member.name}>
-                <div className="team-image">
-                  <img src={member.image} alt={member.name} />
-                </div>
+              <div className="team-leadership">
+                {leadershipMembers.map((member) => (
+                  <Link
+                    to={`/team/${member.slug}`}
+                    className="team-card"
+                    key={member.id}
+                  >
+                    <div className="team-image">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                      />
+                    </div>
 
-                <div className="team-info">
-                  <span className="team-role">{member.role}</span>
-                  <h3>{member.name}</h3>
-                  <p>{member.description}</p>
+                    <div className="team-info">
+                      <span className="team-role">
+                        {member.designation}
+                      </span>
 
-                  <div className="team-socials">
-                    <a href="mailto:info@enovaconsultant.com">
-                      <Mail size={17} />
-                    </a>
-                  </div>
-                </div>
+                      <h3>{member.name}</h3>
+
+                      <p>{member.shortDescription}</p>
+
+                      <span className="team-view-profile">
+                        View Profile <ArrowUpRight size={16} />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
 
           {/* OTHER TEAM MEMBERS */}
-          <h3 className="team-subheading">Our Team</h3>
+          {teamMembers.length > 0 && (
+            <>
+              <h3 className="team-subheading">Our Team</h3>
 
-          <div className="team-grid">
-            {teamMembers.slice(3).map((member) => (
-              <div className="team-card" key={member.name}>
-                <div className="team-image">
-                  <img src={member.image} alt={member.name} />
-                </div>
+              <div className="team-grid">
+                {teamMembers.map((member) => (
+                  <Link
+                    to={`/team/${member.slug}`}
+                    className="team-card"
+                    key={member.id}
+                  >
+                    <div className="team-image">
+                      <img
+                        src={member.image}
+                        alt={member.name}
+                      />
+                    </div>
 
-                <div className="team-info">
-                  <span className="team-role">{member.role}</span>
-                  <h3>{member.name}</h3>
-                  <p>{member.description}</p>
+                    <div className="team-info">
+                      <span className="team-role">
+                        {member.designation}
+                      </span>
 
-                  <div className="team-socials">
-                    <a href="mailto:info@enovaconsultant.com">
-                      <Mail size={17} />
-                    </a>
-                  </div>
-                </div>
+                      <h3>{member.name}</h3>
+
+                      <p>{member.shortDescription}</p>
+
+                      <span className="team-view-profile">
+                        View Profile <ArrowUpRight size={16} />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
         </div>
       </section>
 
@@ -264,6 +249,7 @@ function About() {
         <div className="container cta-inner">
           <div>
             <span className="eyebrow">LET'S WORK TOGETHER</span>
+
             <h2>
               Let's Build Something
               <span> Meaningful.</span>

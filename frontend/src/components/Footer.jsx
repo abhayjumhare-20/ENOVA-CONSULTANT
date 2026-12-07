@@ -8,11 +8,11 @@ function Footer() {
         <div className="footer-main">
           <div className="footer-brand">
             <Link to="/" className="brand footer-logo">
-              <span className="brand-symbol">E</span>
-              <span className="brand-name">
-                ENOVA
-                <span>CONSULTANT</span>
-              </span>
+              <img
+                src="/enova-logo.png"
+                alt="ENOVA Consultant"
+                className="footer-brand-logo"
+              />
             </Link>
 
             <p>
